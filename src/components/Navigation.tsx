@@ -37,12 +37,16 @@ const Navigation = () => {
   ];
 
   return (
-    <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      isScrolled
-        ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
-        : "bg-transparent"
-    )}>
+    <nav
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        isScrolled
+          ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+          : "bg-transparent"
+      )}
+      // Sits below the seasonal banner while one is showing
+      style={{ top: "var(--winter-banner-h, 0px)" }}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}

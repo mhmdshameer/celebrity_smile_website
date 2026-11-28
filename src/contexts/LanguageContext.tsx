@@ -26,6 +26,9 @@ const translations = {
     aboutTitle: "About Celebrity Smile Dental Clinic",
     aboutDescription: "Celebrity Smile Dental Clinic is a leading dental care provider committed to delivering exceptional dental services with a focus on patient comfort and satisfaction.",
     bookAppointment: "Book Appointment",
+    winterBannerText: "Winter smiles start here",
+    winterBannerBook: "Book now",
+    winterBannerClose: "Close",
     learnMore: "Learn More",
 
     // Footer
@@ -100,6 +103,9 @@ const translations = {
     aboutTitle: "عن عيادة سيليبريتي سمايل",
     aboutDescription: "مجمع ابتسامة المشاهير الطبي هو مزود رائد لخدمات طب الأسنان، ملتزم بتقديم رعاية استثنائية مع التركيز على راحة المريض ورضاه.",
     bookAppointment: "حجز موعد",
+    winterBannerText: "ابتسامة الشتاء تبدأ من هنا",
+    winterBannerBook: "احجز الآن",
+    winterBannerClose: "إغلاق",
     learnMore: "اعرف المزيد",
 
     // Footer
