@@ -55,6 +55,7 @@ export const WinterBanner = () => {
       <button
         type="button"
         onClick={handleBook}
+        data-no-snowcap
         className="shrink-0 rounded-full bg-[#FD3DB5] px-3 py-0.5 text-xs font-semibold text-white transition-colors hover:bg-[#e02a9e]"
       >
         {t("winterBannerBook")}
