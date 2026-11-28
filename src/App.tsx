@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
 
 import ScrollToTop from "./components/ScrollToTop";
+import WinterDecorations from "./components/winter/WinterDecorations";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { AdminLayout } from "./components/AdminLayout";
 import { AuthProvider } from "./contexts/auth-context";
@@ -54,6 +55,7 @@ const App = () => {
                   <ScrollToTop />
                   <GoogleAnalytics />
                   <FloatingWhatsApp />
+                  <WinterDecorations />
                   <Routes>
                     <Route path="/" element={<Index />} />
                     <Route path="/doctors" element={<Doctors />} />
