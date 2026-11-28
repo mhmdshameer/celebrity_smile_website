@@ -89,14 +89,22 @@ const Doctors = () => {
               const displaySpec = displaySpecsArr[0] ?? "";
               const imgSrc = d.image?.url || "https://via.placeholder.com/400x400?text=Doctor";
               return (
-                <Card key={d._id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="aspect-square overflow-hidden">
-                    <img
-                      src={imgSrc}
-                      alt={displayName}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
+                <Card key={d._id} className="group overflow-hidden hover:shadow-lg transition-shadow">
+                  {/* Same pink watercolour backdrop as the home page doctor cards */}
+                  <div className="relative h-[300px] flex items-end justify-center overflow-hidden">
+                    <div
+                      className="absolute inset-0 top-8 bg-no-repeat bg-center bg-contain"
+                      style={{ backgroundImage: 'url(/doctor_bg.png)' }}
                     />
+                    <div className="relative w-full h-full flex items-end justify-center border-b-4 border-pink-100 dark:border-pink-900/50">
+                      <img
+                        src={imgSrc}
+                        alt={displayName}
+                        className="h-[90%] w-auto max-w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-105"
+                        style={{ filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))' }}
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                   <CardContent className="p-6 text-center">
                     <h3 className="text-xl font-semibold mb-2">{displayName}</h3>
