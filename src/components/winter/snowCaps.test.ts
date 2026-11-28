@@ -1,4 +1,4 @@
-import { capFill, findSnowCapTargets, isBrandPink, CAP_GROW_MS } from "./snowCaps";
+import { capFill, findSnowCapTargets, isBrandPink, visibleOpacity, CAP_GROW_MS } from "./snowCaps";
 
 test("recognises the brand pink buttons and nothing else", () => {
   expect(isBrandPink("rgb(253, 61, 181)")).toBe(true);
@@ -26,4 +26,17 @@ test("snow builds up from nothing to a full cap, then stays full", () => {
   expect(half).toBeLessThan(1);
   expect(capFill(0, CAP_GROW_MS)).toBe(1);
   expect(capFill(0, CAP_GROW_MS * 3)).toBe(1);
+});
+
+test("snow follows how visible a button really is, including faded-out parents", () => {
+  document.body.innerHTML = `
+    <div style="opacity: 0"><button id="hoverOnly">Call</button></div>
+    <div style="opacity: 0.5"><button id="half" style="opacity: 0.5">Half</button></div>
+    <button id="hidden" style="visibility: hidden">Hidden</button>
+    <button id="shown">Shown</button>`;
+  const el = (id: string) => document.getElementById(id)!;
+  expect(visibleOpacity(el("hoverOnly"))).toBe(0);
+  expect(visibleOpacity(el("half"))).toBeCloseTo(0.25);
+  expect(visibleOpacity(el("hidden"))).toBe(0);
+  expect(visibleOpacity(el("shown"))).toBe(1);
 });

@@ -18,6 +18,20 @@ export const findSnowCapTargets = (root: ParentNode = document): HTMLElement[] =
     (el) => !el.hasAttribute("data-no-snowcap") && isBrandPink(getComputedStyle(el).backgroundColor),
   );
 
+/**
+ * How visible an element really is on screen (0 to 1): its own opacity times every parent's,
+ * and 0 when hidden. Lets the snow fade in and out with buttons that only appear on hover.
+ */
+export const visibleOpacity = (el: HTMLElement): number => {
+  if (getComputedStyle(el).visibility === "hidden") return 0;
+  let opacity = 1;
+  for (let node: HTMLElement | null = el; node && opacity > 0; node = node.parentElement) {
+    const value = parseFloat(getComputedStyle(node).opacity);
+    if (!Number.isNaN(value)) opacity *= value;
+  }
+  return opacity;
+};
+
 /** 0 → 1 as the cap builds up, easing out so it settles gently. */
 export const capFill = (startedAt: number, now: number): number => {
   const t = Math.min(Math.max((now - startedAt) / CAP_GROW_MS, 0), 1);
