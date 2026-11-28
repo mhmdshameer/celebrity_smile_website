@@ -31,9 +31,3 @@ export const visibleOpacity = (el: HTMLElement): number => {
   }
   return opacity;
 };
-
-/** 0 → 1 as the cap builds up, easing out so it settles gently. */
-export const capFill = (startedAt: number, now: number): number => {
-  const t = Math.min(Math.max((now - startedAt) / CAP_GROW_MS, 0), 1);
-  return 1 - (1 - t) ** 2;
-};

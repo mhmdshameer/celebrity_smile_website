@@ -1,4 +1,4 @@
-import { capFill, findSnowCapTargets, isBrandPink, visibleOpacity, CAP_GROW_MS } from "./snowCaps";
+import { findSnowCapTargets, isBrandPink, visibleOpacity } from "./snowCaps";
 
 test("recognises the brand pink buttons and nothing else", () => {
   expect(isBrandPink("rgb(253, 61, 181)")).toBe(true);
@@ -17,15 +17,6 @@ test("finds pink buttons and links, skipping opted-out ones", () => {
     <button id="plain" style="background-color: rgb(255, 255, 255)">Next</button>
     <div id="box" style="background-color: rgb(253, 61, 181)">Not a button</div>`;
   expect(findSnowCapTargets(document).map((el) => el.id)).toEqual(["book", "more"]);
-});
-
-test("snow builds up from nothing to a full cap, then stays full", () => {
-  expect(capFill(1000, 1000)).toBe(0);
-  const half = capFill(0, CAP_GROW_MS / 2);
-  expect(half).toBeGreaterThan(0);
-  expect(half).toBeLessThan(1);
-  expect(capFill(0, CAP_GROW_MS)).toBe(1);
-  expect(capFill(0, CAP_GROW_MS * 3)).toBe(1);
 });
 
 test("snow follows how visible a button really is, including faded-out parents", () => {
